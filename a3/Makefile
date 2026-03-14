@@ -19,7 +19,7 @@ SRC = \
     $(IPCDIR)/protocol.c         \
     $(IPCDIR)/pipes.c            \
     $(SIMDIR)/simulation_dispatch.c \
-    $(SIMDIR)/simulate_pi.c      \
+    $(SIMDIR)/simulation_pi.c      \
     $(DATADIR)/dataset.c
 
 # Object files (placed alongside their source)
@@ -33,7 +33,7 @@ all: $(TARGET)
 
 # Link
 $(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) $(INCLUDES) -o $(TARGET) $(OBJ)
+	$(CC) $(CFLAGS) $(INCLUDES) -o $(TARGET) $(OBJ) -lm
 
 # Compile — pattern rule that works for any subdirectory
 %.o: %.c

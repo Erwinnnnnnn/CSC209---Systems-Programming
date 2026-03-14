@@ -1,12 +1,13 @@
 #ifndef PROTOCOL_H
 #define PROTOCOL_H
 
+#include <stddef.h>
+
 /* default simulation parameters */
 #define DEFAULT_WORKERS       4
 #define DEFAULT_JOBS         16
 #define DEFAULT_TRIALS    10000
 
-#include <stddef.h>
 
 /*
    Message sent from parent to worker.
@@ -15,6 +16,7 @@
 typedef struct {
     int job_id;
     int trials;
+    int sim_type;
 } job_msg_t;
 
 

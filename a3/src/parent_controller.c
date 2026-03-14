@@ -2,10 +2,12 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <sys/wait.h>
+#include <sys/select.h>
 
 #include "parent_controller.h"
 #include "pipes.h"
 #include "protocol.h"
+#include "simulation.h"
 #include "worker.h"
 
 
@@ -55,6 +57,7 @@ static void dispatch_jobs(worker_pipe_t pipes[],
         job_msg_t job;
         job.job_id = j;
         job.trials = trials_per_job;
+	job.sim_type = SIM_PI; /*TODO: REMOVE AFTER IMPLEMENTATIONS*/
 
         int fd = pipes[worker_id].parent_to_worker[1];
 
