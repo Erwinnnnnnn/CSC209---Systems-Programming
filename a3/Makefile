@@ -13,13 +13,14 @@ DATADIR = data
 
 # Source files with paths
 SRC = \
-    $(SRCDIR)/main.c             \
-    $(SRCDIR)/parent_controller.c \
-    $(SRCDIR)/worker.c           \
-    $(IPCDIR)/protocol.c         \
-    $(IPCDIR)/pipes.c            \
+    $(SRCDIR)/main.c               \
+    $(SRCDIR)/parent_controller.c  \
+    $(SRCDIR)/worker.c             \
+    $(IPCDIR)/protocol.c           \
+    $(IPCDIR)/pipes.c              \
     $(SIMDIR)/simulation_dispatch.c \
     $(SIMDIR)/simulation_pi.c      \
+    $(SIMDIR)/simulation_bootstrap.c \
     $(DATADIR)/dataset.c
 
 # Object files (placed alongside their source)

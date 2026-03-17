@@ -8,6 +8,12 @@
 #define DEFAULT_JOBS         16
 #define DEFAULT_TRIALS    10000
 
+/* simulation type codes */
+#define SIM_PI             0
+#define SIM_RANDOM_WALK    1
+#define SIM_GBM            2
+#define SIM_OPTION_PRICE   3
+#define SIM_BOOTSTRAP      4
 
 /*
    Message sent from parent to worker.
@@ -23,11 +29,24 @@ typedef struct {
 /*
    Message sent from worker to parent.
    Contains simulation results.
+
+   For PI:
+       int_result = number of successes
+       trials     = total trials
+
+   For BOOTSTRAP:
+       n, sum, sum_sq are used
 */
 typedef struct {
     int job_id;
-    int successes;
-    int trials;
+    int sim_type;
+
+    int int_result;
+    long trials;
+
+    long n;
+    double sum;
+    double sum_sq;
 } result_msg_t;
 
 
