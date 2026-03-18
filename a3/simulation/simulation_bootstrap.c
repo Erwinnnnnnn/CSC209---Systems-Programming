@@ -10,7 +10,11 @@
 
 int read_bootstrap_config(const char *filename, bootstrap_config_t *cfg)
 {
-    FILE *fp = fopen(filename, "r");
+    char path[512];  // adjust size if needed
+
+    snprintf(path, sizeof(path), "data/%s", filename);
+
+    FILE *fp = fopen(path, "r");
     if (fp == NULL) {
         perror("fopen");
         return -1;
