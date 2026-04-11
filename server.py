@@ -7,7 +7,7 @@ app = Flask(__name__)
 CORS(app, origins=["https://montecarlo.erwinzhang.com"])
 
 BINARY = "/app/a3/montecarlo"
-BOOTSTRAP_INPUT = "data/input.txt"
+BOOTSTRAP_INPUT = "/app/a3/data/input.txt"
 
 MAX_WORKERS = 16
 MAX_JOBS = 1000
