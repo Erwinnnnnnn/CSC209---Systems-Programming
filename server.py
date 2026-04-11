@@ -69,6 +69,16 @@ def run():
 def health():
     return jsonify({"status": "ok"})
 
+@app.route("/debug", methods=["GET"])
+def debug():
+    import os
+    return jsonify({
+        "cwd": os.getcwd(),
+        "a3_contents": os.listdir("/app/a3"),
+        "data_contents": os.listdir("/app/a3/data") if os.path.exists("/app/a3/data") else "MISSING",
+        "input_exists": os.path.exists("/app/a3/data/input.txt"),
+    })
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8080))
